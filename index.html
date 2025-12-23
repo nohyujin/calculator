@@ -1,14 +1,22 @@
 <!DOCTYPE html>
 
-<html class="dark" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Scientific Calculator</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Scientific Calculator</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -22,375 +30,662 @@
                         "display": ["Space Grotesk", "sans-serif"],
                         "body": ["Noto Sans", "sans-serif"],
                     },
-                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
                 },
             },
         }
     </script>
 </head>
-<body class="bg-background-light dark:bg-background-dark min-h-screen font-display flex flex-col items-center justify-center p-4">
-<!-- Calculator Container -->
-<div class="w-full max-w-[480px] bg-[#1e2630] dark:bg-[#1e2630] rounded-xl shadow-2xl border border-[#283039] overflow-hidden flex flex-col">
-<!-- Header -->
-<div class="flex items-center justify-between px-6 py-4 border-b border-[#283039]">
-<div class="flex items-center gap-2 text-white/80">
-<span class="material-symbols-outlined text-primary text-[24px]">calculate</span>
-<span class="text-sm font-bold tracking-wide uppercase">SciCalc Pro</span>
-</div>
-<!-- Mode Toggle (Deg/Rad) -->
-<div class="flex h-8 items-center bg-[#283039] rounded-lg p-1 gap-1">
-<button id="deg-btn" class="px-3 h-full rounded text-[11px] font-bold text-white bg-primary shadow-sm transition-colors">DEG</button>
-<button id="rad-btn" class="px-3 h-full rounded text-[11px] font-bold text-[#9dabb9] hover:bg-white/5 transition-colors">RAD</button>
-</div>
-</div>
-<!-- Display Screen -->
-<div class="flex flex-col items-end justify-end px-6 pt-8 pb-4 bg-[#111418] min-h-[140px] border-b border-[#283039] relative">
-<!-- History / Previous Operation -->
-<div id="history-display" class="text-[#9dabb9] text-sm font-normal mb-1 flex items-center gap-2">
-<span>&nbsp;</span>
-</div>
-<!-- Main Input Display -->
-<div class="text-white text-5xl font-bold tracking-tight break-all text-right w-full font-display">
-<span id="main-display">0</span><span class="text-primary animate-pulse">|</span>
-</div>
-</div>
-<!-- Keypad Area -->
-<div class="p-4 grid grid-cols-5 gap-3">
-<!-- Row 1: Scientific Functions + Memory -->
-<button data-action="2nd" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-[#9dabb9] text-sm font-medium transition-colors flex items-center justify-center">2nd</button>
-<button data-action="deg" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">deg</button>
-<button data-action="sin" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">sin</button>
-<button data-action="cos" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">cos</button>
-<button data-action="tan" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">tan</button>
-<!-- Row 2 -->
-<button data-action="pow" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">x<sup class="text-[10px]">y</sup></button>
-<button data-action="log" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">lg</button>
-<button data-action="ln" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">ln</button>
-<button data-value="(" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">(</button>
-<button data-value=")" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">)</button>
-<!-- Row 3 -->
-<button data-action="sqrt" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">√x</button>
-<button data-action="clear" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-lg font-medium transition-colors flex items-center justify-center text-[#ff6b6b]">AC</button>
-<button data-action="backspace" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-lg font-medium transition-colors flex items-center justify-center text-[#ff6b6b]">
-<span class="material-symbols-outlined text-[20px]">backspace</span>
-</button>
-<button data-action="percent" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">%</button>
-<button data-operator="/" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">÷</button>
-<!-- Row 4 -->
-<button data-action="factorial" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">x!</button>
-<button data-value="7" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">7</button>
-<button data-value="8" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">8</button>
-<button data-value="9" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">9</button>
-<button data-operator="*" class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">×</button>
-<!-- Row 5 -->
-<button data-action="reciprocal" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">1/x</button>
-<button data-value="4" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">4</button>
-<button data-value="5" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">5</button>
-<button data-value="6" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">6</button>
-<button data-operator="-" class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">−</button>
-<!-- Row 6 -->
-<button data-action="pi" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">π</button>
-<button data-value="1" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">1</button>
-<button data-value="2" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">2</button>
-<button data-value="3" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">3</button>
-<button data-operator="+" class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">+</button>
-<!-- Row 7 -->
-<button data-action="e" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">e</button>
-<button data-value="0" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm pl-4 text-left justify-start">0</button>
-<button data-value="." class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">.</button>
-<!-- Equal button spanning 2 columns -->
-<button data-action="equals" class="col-span-2 h-14 rounded-lg bg-primary hover:bg-blue-600 text-white text-2xl font-bold transition-colors flex items-center justify-center shadow-md shadow-blue-500/20">=</button>
-</div>
-</div>
-<!-- Instructions / Footer -->
-<div class="mt-8 text-center max-w-md">
-<p class="text-[#9dabb9] text-sm">Use your keyboard for input. Press <span class="bg-[#283039] text-white px-1.5 py-0.5 rounded text-xs mx-1 border border-white/10">Enter</span> to calculate.</p>
-</div>
 
-<script>
-// Calculator state
-const calculator = {
-    displayValue: '0',
-    firstOperand: null,
-    waitingForSecondOperand: false,
-    operator: null,
-    angleMode: 'deg', // 'deg' or 'rad'
-    history: ''
-};
+<body
+    class="bg-background-light dark:bg-background-dark min-h-screen font-display flex flex-col items-center justify-center p-4">
+    <!-- Calculator Container -->
+    <div
+        class="w-full max-w-[480px] bg-[#1e2630] dark:bg-[#1e2630] rounded-xl shadow-2xl border border-[#283039] overflow-hidden flex flex-col">
+        <!-- Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-[#283039]">
+            <div class="flex items-center gap-2 text-white/80">
+                <span class="material-symbols-outlined text-primary text-[24px]">calculate</span>
+                <span class="text-sm font-bold tracking-wide uppercase">SciCalc Pro</span>
+            </div>
+            <!-- Mode Toggle (Deg/Rad) -->
+            <div class="flex h-8 items-center bg-[#283039] rounded-lg p-1 gap-1">
+                <button id="deg-btn"
+                    class="px-3 h-full rounded text-[11px] font-bold text-white bg-primary shadow-sm transition-colors">DEG</button>
+                <button id="rad-btn"
+                    class="px-3 h-full rounded text-[11px] font-bold text-[#9dabb9] hover:bg-white/5 transition-colors">RAD</button>
+            </div>
+        </div>
+        <!-- Display Screen -->
+        <div
+            class="flex flex-col items-end justify-end px-6 pt-8 pb-4 bg-[#111418] min-h-[140px] border-b border-[#283039] relative">
+            <!-- History / Previous Operation -->
+            <div id="history-display" class="text-[#9dabb9] text-sm font-normal mb-1 flex items-center gap-2">
+                <span>&nbsp;</span>
+            </div>
+            <!-- Main Input Display -->
+            <div class="text-white text-5xl font-bold tracking-tight break-all text-right w-full font-display">
+                <span id="main-display">0</span><span class="text-primary animate-pulse">|</span>
+            </div>
+        </div>
+        <!-- Keypad Area -->
+        <div class="p-4 grid grid-cols-5 gap-3">
+            <!-- Row 1: Scientific Functions + Memory -->
+            <button data-action="2nd"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-[#9dabb9] text-sm font-medium transition-colors flex items-center justify-center">2nd</button>
+            <button data-action="deg"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">deg</button>
+            <button data-action="sin"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">sin</button>
+            <button data-action="cos"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">cos</button>
+            <button data-action="tan"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">tan</button>
+            <!-- Row 2 -->
+            <button data-action="pow"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">x<sup
+                    class="text-[10px]">y</sup></button>
+            <button data-action="log"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">lg</button>
+            <button data-action="ln"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">ln</button>
+            <button data-value="("
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">(</button>
+            <button data-value=")"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">)</button>
+            <!-- Row 3 -->
+            <button data-action="sqrt"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">√x</button>
+            <button data-action="clear"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-lg font-medium transition-colors flex items-center justify-center text-[#ff6b6b]">AC</button>
+            <button data-action="backspace"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-lg font-medium transition-colors flex items-center justify-center text-[#ff6b6b]">
+                <span class="material-symbols-outlined text-[20px]">backspace</span>
+            </button>
+            <button data-action="percent"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">%</button>
+            <button data-operator="/"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">÷</button>
+            <!-- Row 4 -->
+            <button data-action="factorial"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">x!</button>
+            <button data-value="7"
+                class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">7</button>
+            <button data-value="8"
+                class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">8</button>
+            <button data-value="9"
+                class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">9</button>
+            <button data-operator="*"
+                class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">×</button>
+            <!-- Row 5 -->
+            <button data-action="reciprocal"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">1/x</button>
+            <button data-value="4"
+                class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">4</button>
+            <button data-value="5"
+                class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">5</button>
+            <button data-value="6"
+                class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">6</button>
+            <button data-operator="-"
+                class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">−</button>
+            <!-- Row 6 -->
+            <button data-action="pi"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">π</button>
+            <button data-value="1"
+                class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">1</button>
+            <button data-value="2"
+                class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">2</button>
+            <button data-value="3"
+                class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">3</button>
+            <button data-operator="+"
+                class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">+</button>
+            <!-- Row 7 -->
+            <button data-action="e"
+                class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">e</button>
+            <button data-value="0"
+                class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm pl-4 text-left justify-start">0</button>
+            <button data-value="."
+                class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">.</button>
+            <!-- Equal button spanning 2 columns -->
+            <button data-action="equals"
+                class="col-span-2 h-14 rounded-lg bg-primary hover:bg-blue-600 text-white text-2xl font-bold transition-colors flex items-center justify-center shadow-md shadow-blue-500/20">=</button>
+        </div>
+    </div>
+    <!-- Instructions / Footer -->
+    <div class="mt-8 text-center max-w-md">
+        <p class="text-[#9dabb9] text-sm">Use your keyboard for input. Press <span
+                class="bg-[#283039] text-white px-1.5 py-0.5 rounded text-xs mx-1 border border-white/10">Enter</span>
+            to calculate.</p>
+    </div>
 
-// Display elements
-const mainDisplay = document.getElementById('main-display');
-const historyDisplay = document.getElementById('history-display');
-const degBtn = document.getElementById('deg-btn');
-const radBtn = document.getElementById('rad-btn');
+    <script>
+        // Calculator state
+        const calculator = {
+            displayValue: '0',
+            firstOperand: null,
+            waitingForSecondOperand: false,
+            operator: null,
+            angleMode: 'deg', // 'deg' or 'rad'
+            history: '',
+            secondMode: false // 2nd mode toggle
+        };
 
-// Update display
-function updateDisplay() {
-    mainDisplay.textContent = calculator.displayValue;
-    historyDisplay.innerHTML = calculator.history ? `<span>${calculator.history}</span>` : '<span>&nbsp;</span>';
-}
+        // Display elements
+        const mainDisplay = document.getElementById('main-display');
+        const historyDisplay = document.getElementById('history-display');
+        const degBtn = document.getElementById('deg-btn');
+        const radBtn = document.getElementById('rad-btn');
 
-// Input digit
-function inputDigit(digit) {
-    if (calculator.waitingForSecondOperand) {
-        calculator.displayValue = String(digit);
-        calculator.waitingForSecondOperand = false;
-    } else {
-        calculator.displayValue = calculator.displayValue === '0' ? String(digit) : calculator.displayValue + digit;
-    }
-    updateDisplay();
-}
-
-// Input decimal
-function inputDecimal() {
-    if (calculator.waitingForSecondOperand) {
-        calculator.displayValue = '0.';
-        calculator.waitingForSecondOperand = false;
-        updateDisplay();
-        return;
-    }
-    
-    if (!calculator.displayValue.includes('.')) {
-        calculator.displayValue += '.';
-        updateDisplay();
-    }
-}
-
-// Handle operator
-function handleOperator(nextOperator) {
-    const inputValue = parseFloat(calculator.displayValue);
-    
-    if (calculator.firstOperand === null && !isNaN(inputValue)) {
-        calculator.firstOperand = inputValue;
-    } else if (calculator.operator) {
-        const result = calculate(calculator.firstOperand, inputValue, calculator.operator);
-        calculator.displayValue = String(result);
-        calculator.firstOperand = result;
-    }
-    
-    calculator.waitingForSecondOperand = true;
-    calculator.operator = nextOperator;
-    calculator.history = `${calculator.firstOperand} ${getOperatorSymbol(nextOperator)}`;
-    updateDisplay();
-}
-
-// Get operator symbol for display
-function getOperatorSymbol(op) {
-    const symbols = {'+': '+', '-': '−', '*': '×', '/': '÷', '^': '^'};
-    return symbols[op] || op;
-}
-
-// Calculate
-function calculate(firstOperand, secondOperand, operator) {
-    switch (operator) {
-        case '+': return firstOperand + secondOperand;
-        case '-': return firstOperand - secondOperand;
-        case '*': return firstOperand * secondOperand;
-        case '/': return firstOperand / secondOperand;
-        case '^': return Math.pow(firstOperand, secondOperand);
-        default: return secondOperand;
-    }
-}
-
-// Convert degrees to radians
-function toRadians(degrees) {
-    return degrees * (Math.PI / 180);
-}
-
-// Scientific functions
-function handleScientific(action) {
-    const value = parseFloat(calculator.displayValue);
-    let result;
-    
-    switch (action) {
-        case 'sin':
-            result = calculator.angleMode === 'deg' ? Math.sin(toRadians(value)) : Math.sin(value);
-            calculator.history = `sin(${value})`;
-            break;
-        case 'cos':
-            result = calculator.angleMode === 'deg' ? Math.cos(toRadians(value)) : Math.cos(value);
-            calculator.history = `cos(${value})`;
-            break;
-        case 'tan':
-            result = calculator.angleMode === 'deg' ? Math.tan(toRadians(value)) : Math.tan(value);
-            calculator.history = `tan(${value})`;
-            break;
-        case 'sqrt':
-            result = Math.sqrt(value);
-            calculator.history = `√(${value})`;
-            break;
-        case 'ln':
-            result = Math.log(value);
-            calculator.history = `ln(${value})`;
-            break;
-        case 'log':
-            result = Math.log10(value);
-            calculator.history = `log(${value})`;
-            break;
-        case 'factorial':
-            result = factorial(value);
-            calculator.history = `${value}!`;
-            break;
-        case 'reciprocal':
-            result = 1 / value;
-            calculator.history = `1/${value}`;
-            break;
-        case 'percent':
-            result = value / 100;
-            calculator.history = `${value}%`;
-            break;
-        case 'pi':
-            result = Math.PI;
-            calculator.history = 'π';
-            break;
-        case 'e':
-            result = Math.E;
-            calculator.history = 'e';
-            break;
-        default:
-            return;
-    }
-    
-    calculator.displayValue = String(result);
-    calculator.waitingForSecondOperand = true;
-    updateDisplay();
-}
-
-// Factorial function
-function factorial(n) {
-    if (n < 0) return NaN;
-    if (n === 0 || n === 1) return 1;
-    let result = 1;
-    for (let i = 2; i <= n; i++) {
-        result *= i;
-    }
-    return result;
-}
-
-// Handle equals
-function handleEquals() {
-    const inputValue = parseFloat(calculator.displayValue);
-    
-    if (calculator.operator && !calculator.waitingForSecondOperand) {
-        const result = calculate(calculator.firstOperand, inputValue, calculator.operator);
-        calculator.history = `${calculator.firstOperand} ${getOperatorSymbol(calculator.operator)} ${inputValue} =`;
-        calculator.displayValue = String(result);
-        calculator.firstOperand = null;
-        calculator.operator = null;
-        calculator.waitingForSecondOperand = true;
-        updateDisplay();
-    }
-}
-
-// Clear calculator
-function clearCalculator() {
-    calculator.displayValue = '0';
-    calculator.firstOperand = null;
-    calculator.waitingForSecondOperand = false;
-    calculator.operator = null;
-    calculator.history = '';
-    updateDisplay();
-}
-
-// Backspace
-function backspace() {
-    if (calculator.displayValue.length > 1) {
-        calculator.displayValue = calculator.displayValue.slice(0, -1);
-    } else {
-        calculator.displayValue = '0';
-    }
-    updateDisplay();
-}
-
-// Toggle angle mode
-function toggleAngleMode(mode) {
-    calculator.angleMode = mode;
-    if (mode === 'deg') {
-        degBtn.classList.add('bg-primary', 'text-white');
-        degBtn.classList.remove('text-[#9dabb9]');
-        radBtn.classList.remove('bg-primary', 'text-white');
-        radBtn.classList.add('text-[#9dabb9]');
-    } else {
-        radBtn.classList.add('bg-primary', 'text-white');
-        radBtn.classList.remove('text-[#9dabb9]');
-        degBtn.classList.remove('bg-primary', 'text-white');
-        degBtn.classList.add('text-[#9dabb9]');
-    }
-}
-
-// Event listeners for buttons
-document.querySelectorAll('button[data-value]').forEach(button => {
-    button.addEventListener('click', () => {
-        const value = button.dataset.value;
-        if (value === '.') {
-            inputDecimal();
-        } else if (value === '(' || value === ')') {
-            // Parentheses support can be added later
-            return;
-        } else {
-            inputDigit(value);
+        // Update display
+        function updateDisplay() {
+            mainDisplay.textContent = calculator.displayValue;
+            historyDisplay.innerHTML = calculator.history ? `<span>${calculator.history}</span>` : '<span>&nbsp;</span>';
         }
-    });
-});
 
-document.querySelectorAll('button[data-operator]').forEach(button => {
-    button.addEventListener('click', () => {
-        handleOperator(button.dataset.operator);
-    });
-});
+        // Input digit
+        function inputDigit(digit) {
+            if (calculator.waitingForSecondOperand) {
+                calculator.displayValue = String(digit);
+                calculator.waitingForSecondOperand = false;
+            } else {
+                calculator.displayValue = calculator.displayValue === '0' ? String(digit) : calculator.displayValue + digit;
+            }
+            updateDisplay();
+        }
 
-document.querySelectorAll('button[data-action]').forEach(button => {
-    button.addEventListener('click', () => {
-        const action = button.dataset.action;
-        
-        switch (action) {
-            case 'clear':
-                clearCalculator();
-                break;
-            case 'backspace':
-                backspace();
-                break;
-            case 'equals':
+        // Input decimal
+        function inputDecimal() {
+            if (calculator.waitingForSecondOperand) {
+                calculator.displayValue = '0.';
+                calculator.waitingForSecondOperand = false;
+                updateDisplay();
+                return;
+            }
+
+            if (!calculator.displayValue.includes('.')) {
+                calculator.displayValue += '.';
+                updateDisplay();
+            }
+        }
+
+        // Input parenthesis
+        function inputParenthesis(paren) {
+            if (calculator.displayValue === '0' && paren === '(') {
+                calculator.displayValue = paren;
+            } else if (calculator.displayValue === '0' && paren === ')') {
+                return; // Don't allow closing paren on empty display
+            } else {
+                calculator.displayValue += paren;
+            }
+            updateDisplay();
+        }
+
+        // Handle operator
+        function handleOperator(nextOperator) {
+            // If display contains parentheses, just append the operator
+            if (calculator.displayValue.includes('(') || calculator.displayValue.includes(')')) {
+                calculator.displayValue += nextOperator;
+                updateDisplay();
+                return;
+            }
+
+            const inputValue = parseFloat(calculator.displayValue);
+
+            if (calculator.firstOperand === null && !isNaN(inputValue)) {
+                calculator.firstOperand = inputValue;
+            } else if (calculator.operator) {
+                const result = calculate(calculator.firstOperand, inputValue, calculator.operator);
+                calculator.displayValue = String(result);
+                calculator.firstOperand = result;
+            }
+
+            calculator.waitingForSecondOperand = true;
+            calculator.operator = nextOperator;
+            calculator.history = `${calculator.firstOperand} ${getOperatorSymbol(nextOperator)}`;
+            updateDisplay();
+        }
+
+        // Get operator symbol for display
+        function getOperatorSymbol(op) {
+            const symbols = { '+': '+', '-': '−', '*': '×', '/': '÷', '^': '^' };
+            return symbols[op] || op;
+        }
+
+        // Calculate
+        function calculate(firstOperand, secondOperand, operator) {
+            switch (operator) {
+                case '+': return firstOperand + secondOperand;
+                case '-': return firstOperand - secondOperand;
+                case '*': return firstOperand * secondOperand;
+                case '/': return firstOperand / secondOperand;
+                case '^': return Math.pow(firstOperand, secondOperand);
+                default: return secondOperand;
+            }
+        }
+
+        // Convert degrees to radians
+        function toRadians(degrees) {
+            return degrees * (Math.PI / 180);
+        }
+
+        // Scientific functions
+        function handleScientific(action) {
+            const value = parseFloat(calculator.displayValue);
+            let result;
+            const is2ndMode = calculator.secondMode;
+
+            switch (action) {
+                case 'sin':
+                    if (is2ndMode) {
+                        // arcsin (inverse sine)
+                        result = calculator.angleMode === 'deg'
+                            ? Math.asin(value) * (180 / Math.PI)
+                            : Math.asin(value);
+                        calculator.history = `sin⁻¹(${value})`;
+                    } else {
+                        result = calculator.angleMode === 'deg' ? Math.sin(toRadians(value)) : Math.sin(value);
+                        calculator.history = `sin(${value})`;
+                    }
+                    break;
+                case 'cos':
+                    if (is2ndMode) {
+                        // arccos (inverse cosine)
+                        result = calculator.angleMode === 'deg'
+                            ? Math.acos(value) * (180 / Math.PI)
+                            : Math.acos(value);
+                        calculator.history = `cos⁻¹(${value})`;
+                    } else {
+                        result = calculator.angleMode === 'deg' ? Math.cos(toRadians(value)) : Math.cos(value);
+                        calculator.history = `cos(${value})`;
+                    }
+                    break;
+                case 'tan':
+                    if (is2ndMode) {
+                        // arctan (inverse tangent)
+                        result = calculator.angleMode === 'deg'
+                            ? Math.atan(value) * (180 / Math.PI)
+                            : Math.atan(value);
+                        calculator.history = `tan⁻¹(${value})`;
+                    } else {
+                        result = calculator.angleMode === 'deg' ? Math.tan(toRadians(value)) : Math.tan(value);
+                        calculator.history = `tan(${value})`;
+                    }
+                    break;
+                case 'sqrt':
+                    if (is2ndMode) {
+                        // x^2 (square)
+                        result = value * value;
+                        calculator.history = `${value}²`;
+                    } else {
+                        result = Math.sqrt(value);
+                        calculator.history = `√(${value})`;
+                    }
+                    break;
+                case 'ln':
+                    if (is2ndMode) {
+                        // e^x (natural exponential)
+                        result = Math.exp(value);
+                        calculator.history = `e^${value}`;
+                    } else {
+                        result = Math.log(value);
+                        calculator.history = `ln(${value})`;
+                    }
+                    break;
+                case 'log':
+                    if (is2ndMode) {
+                        // 10^x (power of 10)
+                        result = Math.pow(10, value);
+                        calculator.history = `10^${value}`;
+                    } else {
+                        result = Math.log10(value);
+                        calculator.history = `log(${value})`;
+                    }
+                    break;
+                case 'factorial':
+                    result = factorial(value);
+                    calculator.history = `${value}!`;
+                    break;
+                case 'reciprocal':
+                    result = 1 / value;
+                    calculator.history = `1/${value}`;
+                    break;
+                case 'percent':
+                    result = value / 100;
+                    calculator.history = `${value}%`;
+                    break;
+                case 'pi':
+                    result = Math.PI;
+                    calculator.history = 'π';
+                    break;
+                case 'e':
+                    result = Math.E;
+                    calculator.history = 'e';
+                    break;
+                default:
+                    return;
+            }
+
+            calculator.displayValue = String(result);
+            calculator.waitingForSecondOperand = true;
+
+            // Auto-disable 2nd mode after function execution
+            if (calculator.secondMode) {
+                calculator.secondMode = false;
+                update2ndButton();
+                updateButtonLabels();
+            }
+
+            updateDisplay();
+        }
+
+        // Factorial function
+        function factorial(n) {
+            if (n < 0) return NaN;
+            if (n === 0 || n === 1) return 1;
+            let result = 1;
+            for (let i = 2; i <= n; i++) {
+                result *= i;
+            }
+            return result;
+        }
+
+        // Expression evaluation functions for parentheses support
+
+        // Tokenize expression into numbers, operators, and parentheses
+        function tokenize(expression) {
+            const tokens = [];
+            let currentNumber = '';
+
+            for (let i = 0; i < expression.length; i++) {
+                const char = expression[i];
+
+                if (char === ' ') continue;
+
+                if (char >= '0' && char <= '9' || char === '.') {
+                    currentNumber += char;
+                } else {
+                    if (currentNumber) {
+                        tokens.push({ type: 'number', value: parseFloat(currentNumber) });
+                        currentNumber = '';
+                    }
+
+                    if (char === '+' || char === '-' || char === '*' || char === '/' || char === '^') {
+                        tokens.push({ type: 'operator', value: char });
+                    } else if (char === '(' || char === ')') {
+                        tokens.push({ type: 'parenthesis', value: char });
+                    }
+                }
+            }
+
+            if (currentNumber) {
+                tokens.push({ type: 'number', value: parseFloat(currentNumber) });
+            }
+
+            return tokens;
+        }
+
+        // Get operator precedence
+        function getPrecedence(op) {
+            if (op === '+' || op === '-') return 1;
+            if (op === '*' || op === '/') return 2;
+            if (op === '^') return 3;
+            return 0;
+        }
+
+        // Convert infix to postfix notation (Shunting Yard algorithm)
+        function infixToPostfix(tokens) {
+            const output = [];
+            const operators = [];
+
+            for (const token of tokens) {
+                if (token.type === 'number') {
+                    output.push(token);
+                } else if (token.type === 'operator') {
+                    while (
+                        operators.length > 0 &&
+                        operators[operators.length - 1].type === 'operator' &&
+                        getPrecedence(operators[operators.length - 1].value) >= getPrecedence(token.value)
+                    ) {
+                        output.push(operators.pop());
+                    }
+                    operators.push(token);
+                } else if (token.type === 'parenthesis') {
+                    if (token.value === '(') {
+                        operators.push(token);
+                    } else if (token.value === ')') {
+                        while (operators.length > 0 && operators[operators.length - 1].value !== '(') {
+                            output.push(operators.pop());
+                        }
+                        if (operators.length > 0 && operators[operators.length - 1].value === '(') {
+                            operators.pop(); // Remove the '('
+                        }
+                    }
+                }
+            }
+
+            while (operators.length > 0) {
+                output.push(operators.pop());
+            }
+
+            return output;
+        }
+
+        // Evaluate postfix expression
+        function evaluatePostfix(postfix) {
+            const stack = [];
+
+            for (const token of postfix) {
+                if (token.type === 'number') {
+                    stack.push(token.value);
+                } else if (token.type === 'operator') {
+                    const b = stack.pop();
+                    const a = stack.pop();
+                    const result = calculate(a, b, token.value);
+                    stack.push(result);
+                }
+            }
+
+            return stack[0];
+        }
+
+        // Evaluate full expression with parentheses
+        function evaluateExpression(expression) {
+            // Replace display symbols with actual operators
+            expression = expression.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+
+            const tokens = tokenize(expression);
+            const postfix = infixToPostfix(tokens);
+            return evaluatePostfix(postfix);
+        }
+
+        // Handle equals
+        function handleEquals() {
+            try {
+                // Check if expression contains parentheses
+                if (calculator.displayValue.includes('(') || calculator.displayValue.includes(')')) {
+                    const result = evaluateExpression(calculator.displayValue);
+                    calculator.history = calculator.displayValue + ' =';
+                    calculator.displayValue = String(result);
+                    calculator.firstOperand = null;
+                    calculator.operator = null;
+                    calculator.waitingForSecondOperand = true;
+                    updateDisplay();
+                } else {
+                    // Use original logic for simple operations
+                    const inputValue = parseFloat(calculator.displayValue);
+
+                    if (calculator.operator && !calculator.waitingForSecondOperand) {
+                        const result = calculate(calculator.firstOperand, inputValue, calculator.operator);
+                        calculator.history = `${calculator.firstOperand} ${getOperatorSymbol(calculator.operator)} ${inputValue} =`;
+                        calculator.displayValue = String(result);
+                        calculator.firstOperand = null;
+                        calculator.operator = null;
+                        calculator.waitingForSecondOperand = true;
+                        updateDisplay();
+                    }
+                }
+            } catch (error) {
+                calculator.displayValue = 'Error';
+                calculator.history = '';
+                updateDisplay();
+            }
+        }
+        // Clear calculator
+        function clearCalculator() {
+            calculator.displayValue = '0';
+            calculator.firstOperand = null;
+            calculator.waitingForSecondOperand = false;
+            calculator.operator = null;
+            calculator.history = '';
+            updateDisplay();
+        }
+
+        // Backspace
+        function backspace() {
+            if (calculator.displayValue.length > 1) {
+                calculator.displayValue = calculator.displayValue.slice(0, -1);
+            } else {
+                calculator.displayValue = '0';
+            }
+            updateDisplay();
+        }
+
+        // Toggle angle mode
+        function toggleAngleMode(mode) {
+            calculator.angleMode = mode;
+            if (mode === 'deg') {
+                degBtn.classList.add('bg-primary', 'text-white');
+                degBtn.classList.remove('text-[#9dabb9]');
+                radBtn.classList.remove('bg-primary', 'text-white');
+                radBtn.classList.add('text-[#9dabb9]');
+            } else {
+                radBtn.classList.add('bg-primary', 'text-white');
+                radBtn.classList.remove('text-[#9dabb9]');
+                degBtn.classList.remove('bg-primary', 'text-white');
+                degBtn.classList.add('text-[#9dabb9]');
+            }
+        }
+
+        // Toggle 2nd mode
+        function toggle2ndMode() {
+            calculator.secondMode = !calculator.secondMode;
+            update2ndButton();
+            updateButtonLabels();
+        }
+
+        // Update 2nd button appearance
+        function update2ndButton() {
+            const btn2nd = document.querySelector('button[data-action="2nd"]');
+            if (calculator.secondMode) {
+                btn2nd.classList.add('bg-primary', 'text-white');
+                btn2nd.classList.remove('text-[#9dabb9]');
+            } else {
+                btn2nd.classList.remove('bg-primary', 'text-white');
+                btn2nd.classList.add('text-[#9dabb9]');
+            }
+        }
+
+        // Update button labels based on 2nd mode
+        function updateButtonLabels() {
+            const buttons = {
+                'sin': { normal: 'sin', second: 'sin⁻¹' },
+                'cos': { normal: 'cos', second: 'cos⁻¹' },
+                'tan': { normal: 'tan', second: 'tan⁻¹' },
+                'ln': { normal: 'ln', second: 'eˣ' },
+                'log': { normal: 'lg', second: '10ˣ' },
+                'sqrt': { normal: '√x', second: 'x²' }
+            };
+
+            for (const [action, labels] of Object.entries(buttons)) {
+                const btn = document.querySelector(`button[data-action="${action}"]`);
+                if (btn) {
+                    btn.innerHTML = calculator.secondMode ? labels.second : labels.normal;
+                }
+            }
+        }
+
+        // Event listeners for buttons
+        document.querySelectorAll('button[data-value]').forEach(button => {
+            button.addEventListener('click', () => {
+                const value = button.dataset.value;
+                if (value === '.') {
+                    inputDecimal();
+                } else if (value === '(' || value === ')') {
+                    inputParenthesis(value);
+                } else {
+                    inputDigit(value);
+                }
+            });
+        });
+
+        document.querySelectorAll('button[data-operator]').forEach(button => {
+            button.addEventListener('click', () => {
+                handleOperator(button.dataset.operator);
+            });
+        });
+
+        document.querySelectorAll('button[data-action]').forEach(button => {
+            button.addEventListener('click', () => {
+                const action = button.dataset.action;
+
+                switch (action) {
+                    case 'clear':
+                        clearCalculator();
+                        break;
+                    case 'backspace':
+                        backspace();
+                        break;
+                    case 'equals':
+                        handleEquals();
+                        break;
+                    case 'pow':
+                        handleOperator('^');
+                        break;
+                    case 'deg':
+                        toggleAngleMode(calculator.angleMode === 'deg' ? 'rad' : 'deg');
+                        break;
+                    case '2nd':
+                        toggle2ndMode();
+                        break;
+                    default:
+                        handleScientific(action);
+                }
+            });
+        });
+
+        // Angle mode buttons
+        degBtn.addEventListener('click', () => toggleAngleMode('deg'));
+        radBtn.addEventListener('click', () => toggleAngleMode('rad'));
+
+        // Keyboard support
+        document.addEventListener('keydown', (event) => {
+            const key = event.key;
+
+            if (key >= '0' && key <= '9') {
+                inputDigit(key);
+            } else if (key === '.') {
+                inputDecimal();
+            } else if (key === '+' || key === '-' || key === '*' || key === '/') {
+                handleOperator(key);
+            } else if (key === 'Enter' || key === '=') {
+                event.preventDefault();
                 handleEquals();
-                break;
-            case 'pow':
-                handleOperator('^');
-                break;
-            case 'deg':
-                toggleAngleMode(calculator.angleMode === 'deg' ? 'rad' : 'deg');
-                break;
-            default:
-                handleScientific(action);
-        }
-    });
-});
+            } else if (key === 'Backspace') {
+                event.preventDefault();
+                backspace();
+            } else if (key === 'Escape') {
+                clearCalculator();
+            } else if (key === '(' || key === ')') {
+                inputParenthesis(key);
+            } else if (key === 'Shift') {
+                event.preventDefault();
+                toggle2ndMode();
+            }
+        });
 
-// Angle mode buttons
-degBtn.addEventListener('click', () => toggleAngleMode('deg'));
-radBtn.addEventListener('click', () => toggleAngleMode('rad'));
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
 
-// Keyboard support
-document.addEventListener('keydown', (event) => {
-    const key = event.key;
-    
-    if (key >= '0' && key <= '9') {
-        inputDigit(key);
-    } else if (key === '.') {
-        inputDecimal();
-    } else if (key === '+' || key === '-' || key === '*' || key === '/') {
-        handleOperator(key);
-    } else if (key === 'Enter' || key === '=') {
-        event.preventDefault();
-        handleEquals();
-    } else if (key === 'Backspace') {
-        event.preventDefault();
-        backspace();
-    } else if (key === 'Escape') {
-        clearCalculator();
-    }
-});
-
-// Initialize display
-updateDisplay();
-</script>
-</body></html>
+</html>
