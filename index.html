@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scientific Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen font-display flex flex-col items-center justify-center p-4">
+<!-- Calculator Container -->
+<div class="w-full max-w-[480px] bg-[#1e2630] dark:bg-[#1e2630] rounded-xl shadow-2xl border border-[#283039] overflow-hidden flex flex-col">
+<!-- Header -->
+<div class="flex items-center justify-between px-6 py-4 border-b border-[#283039]">
+<div class="flex items-center gap-2 text-white/80">
+<span class="material-symbols-outlined text-primary text-[24px]">calculate</span>
+<span class="text-sm font-bold tracking-wide uppercase">SciCalc Pro</span>
+</div>
+<!-- Mode Toggle (Deg/Rad) -->
+<div class="flex h-8 items-center bg-[#283039] rounded-lg p-1 gap-1">
+<button class="px-3 h-full rounded text-[11px] font-bold text-white bg-primary shadow-sm transition-colors">DEG</button>
+<button class="px-3 h-full rounded text-[11px] font-bold text-[#9dabb9] hover:bg-white/5 transition-colors">RAD</button>
+</div>
+</div>
+<!-- Display Screen -->
+<div class="flex flex-col items-end justify-end px-6 pt-8 pb-4 bg-[#111418] min-h-[140px] border-b border-[#283039] relative">
+<!-- History / Previous Operation -->
+<div class="text-[#9dabb9] text-sm font-normal mb-1 flex items-center gap-2">
+<span>sin(30) + 0.5 ×</span>
+</div>
+<!-- Main Input Display -->
+<div class="text-white text-5xl font-bold tracking-tight break-all text-right w-full font-display">
+                124.5<span class="text-primary animate-pulse">|</span>
+</div>
+</div>
+<!-- Keypad Area -->
+<div class="p-4 grid grid-cols-5 gap-3">
+<!-- Row 1: Scientific Functions + Memory -->
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-[#9dabb9] text-sm font-medium transition-colors flex items-center justify-center">2nd</button>
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">deg</button>
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">sin</button>
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">cos</button>
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">tan</button>
+<!-- Row 2 -->
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">x<sup class="text-[10px]">y</sup></button>
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">lg</button>
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">ln</button>
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">(</button>
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">)</button>
+<!-- Row 3 -->
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">√x</button>
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-lg font-medium transition-colors flex items-center justify-center text-[#ff6b6b]">AC</button>
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-lg font-medium transition-colors flex items-center justify-center text-[#ff6b6b]">
+<span class="material-symbols-outlined text-[20px]">backspace</span>
+</button>
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">%</button>
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">÷</button>
+<!-- Row 4 -->
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">x!</button>
+<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">7</button>
+<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">8</button>
+<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">9</button>
+<button class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">×</button>
+<!-- Row 5 -->
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">1/x</button>
+<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">4</button>
+<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">5</button>
+<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">6</button>
+<button class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">−</button>
+<!-- Row 6 -->
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">π</button>
+<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">1</button>
+<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">2</button>
+<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">3</button>
+<button class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">+</button>
+<!-- Row 7 -->
+<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">e</button>
+<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm pl-4 text-left justify-start">0</button>
+<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">.</button>
+<!-- Equal button spanning 2 columns -->
+<button class="col-span-2 h-14 rounded-lg bg-primary hover:bg-blue-600 text-white text-2xl font-bold transition-colors flex items-center justify-center shadow-md shadow-blue-500/20">=</button>
+</div>
+</div>
+<!-- Instructions / Footer -->
+<div class="mt-8 text-center max-w-md">
+<p class="text-[#9dabb9] text-sm">Use your keyboard for input. Press <span class="bg-[#283039] text-white px-1.5 py-0.5 rounded text-xs mx-1 border border-white/10">Enter</span> to calculate.</p>
+</div>
+</body></html>
