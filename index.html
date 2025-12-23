@@ -39,71 +39,358 @@
 </div>
 <!-- Mode Toggle (Deg/Rad) -->
 <div class="flex h-8 items-center bg-[#283039] rounded-lg p-1 gap-1">
-<button class="px-3 h-full rounded text-[11px] font-bold text-white bg-primary shadow-sm transition-colors">DEG</button>
-<button class="px-3 h-full rounded text-[11px] font-bold text-[#9dabb9] hover:bg-white/5 transition-colors">RAD</button>
+<button id="deg-btn" class="px-3 h-full rounded text-[11px] font-bold text-white bg-primary shadow-sm transition-colors">DEG</button>
+<button id="rad-btn" class="px-3 h-full rounded text-[11px] font-bold text-[#9dabb9] hover:bg-white/5 transition-colors">RAD</button>
 </div>
 </div>
 <!-- Display Screen -->
 <div class="flex flex-col items-end justify-end px-6 pt-8 pb-4 bg-[#111418] min-h-[140px] border-b border-[#283039] relative">
 <!-- History / Previous Operation -->
-<div class="text-[#9dabb9] text-sm font-normal mb-1 flex items-center gap-2">
-<span>sin(30) + 0.5 ×</span>
+<div id="history-display" class="text-[#9dabb9] text-sm font-normal mb-1 flex items-center gap-2">
+<span>&nbsp;</span>
 </div>
 <!-- Main Input Display -->
 <div class="text-white text-5xl font-bold tracking-tight break-all text-right w-full font-display">
-                124.5<span class="text-primary animate-pulse">|</span>
+<span id="main-display">0</span><span class="text-primary animate-pulse">|</span>
 </div>
 </div>
 <!-- Keypad Area -->
 <div class="p-4 grid grid-cols-5 gap-3">
 <!-- Row 1: Scientific Functions + Memory -->
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-[#9dabb9] text-sm font-medium transition-colors flex items-center justify-center">2nd</button>
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">deg</button>
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">sin</button>
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">cos</button>
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">tan</button>
+<button data-action="2nd" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-[#9dabb9] text-sm font-medium transition-colors flex items-center justify-center">2nd</button>
+<button data-action="deg" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">deg</button>
+<button data-action="sin" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">sin</button>
+<button data-action="cos" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">cos</button>
+<button data-action="tan" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">tan</button>
 <!-- Row 2 -->
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">x<sup class="text-[10px]">y</sup></button>
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">lg</button>
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">ln</button>
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">(</button>
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">)</button>
+<button data-action="pow" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">x<sup class="text-[10px]">y</sup></button>
+<button data-action="log" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">lg</button>
+<button data-action="ln" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">ln</button>
+<button data-value="(" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">(</button>
+<button data-value=")" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">)</button>
 <!-- Row 3 -->
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">√x</button>
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-lg font-medium transition-colors flex items-center justify-center text-[#ff6b6b]">AC</button>
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-lg font-medium transition-colors flex items-center justify-center text-[#ff6b6b]">
+<button data-action="sqrt" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">√x</button>
+<button data-action="clear" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-lg font-medium transition-colors flex items-center justify-center text-[#ff6b6b]">AC</button>
+<button data-action="backspace" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-lg font-medium transition-colors flex items-center justify-center text-[#ff6b6b]">
 <span class="material-symbols-outlined text-[20px]">backspace</span>
 </button>
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">%</button>
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">÷</button>
+<button data-action="percent" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">%</button>
+<button data-operator="/" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">÷</button>
 <!-- Row 4 -->
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">x!</button>
-<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">7</button>
-<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">8</button>
-<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">9</button>
-<button class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">×</button>
+<button data-action="factorial" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">x!</button>
+<button data-value="7" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">7</button>
+<button data-value="8" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">8</button>
+<button data-value="9" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">9</button>
+<button data-operator="*" class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">×</button>
 <!-- Row 5 -->
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">1/x</button>
-<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">4</button>
-<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">5</button>
-<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">6</button>
-<button class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">−</button>
+<button data-action="reciprocal" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">1/x</button>
+<button data-value="4" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">4</button>
+<button data-value="5" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">5</button>
+<button data-value="6" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">6</button>
+<button data-operator="-" class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">−</button>
 <!-- Row 6 -->
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">π</button>
-<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">1</button>
-<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">2</button>
-<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">3</button>
-<button class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">+</button>
+<button data-action="pi" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">π</button>
+<button data-value="1" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">1</button>
+<button data-value="2" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">2</button>
+<button data-value="3" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">3</button>
+<button data-operator="+" class="h-14 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-primary text-xl font-bold transition-colors flex items-center justify-center">+</button>
 <!-- Row 7 -->
-<button class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">e</button>
-<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm pl-4 text-left justify-start">0</button>
-<button class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">.</button>
+<button data-action="e" class="h-12 rounded-lg bg-[#283039] hover:bg-[#343e4a] text-white text-sm font-medium transition-colors flex items-center justify-center">e</button>
+<button data-value="0" class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm pl-4 text-left justify-start">0</button>
+<button data-value="." class="h-14 rounded-lg bg-[#3d4957] hover:bg-[#4b5969] text-white text-xl font-bold transition-colors flex items-center justify-center shadow-sm">.</button>
 <!-- Equal button spanning 2 columns -->
-<button class="col-span-2 h-14 rounded-lg bg-primary hover:bg-blue-600 text-white text-2xl font-bold transition-colors flex items-center justify-center shadow-md shadow-blue-500/20">=</button>
+<button data-action="equals" class="col-span-2 h-14 rounded-lg bg-primary hover:bg-blue-600 text-white text-2xl font-bold transition-colors flex items-center justify-center shadow-md shadow-blue-500/20">=</button>
 </div>
 </div>
 <!-- Instructions / Footer -->
 <div class="mt-8 text-center max-w-md">
 <p class="text-[#9dabb9] text-sm">Use your keyboard for input. Press <span class="bg-[#283039] text-white px-1.5 py-0.5 rounded text-xs mx-1 border border-white/10">Enter</span> to calculate.</p>
 </div>
+
+<script>
+// Calculator state
+const calculator = {
+    displayValue: '0',
+    firstOperand: null,
+    waitingForSecondOperand: false,
+    operator: null,
+    angleMode: 'deg', // 'deg' or 'rad'
+    history: ''
+};
+
+// Display elements
+const mainDisplay = document.getElementById('main-display');
+const historyDisplay = document.getElementById('history-display');
+const degBtn = document.getElementById('deg-btn');
+const radBtn = document.getElementById('rad-btn');
+
+// Update display
+function updateDisplay() {
+    mainDisplay.textContent = calculator.displayValue;
+    historyDisplay.innerHTML = calculator.history ? `<span>${calculator.history}</span>` : '<span>&nbsp;</span>';
+}
+
+// Input digit
+function inputDigit(digit) {
+    if (calculator.waitingForSecondOperand) {
+        calculator.displayValue = String(digit);
+        calculator.waitingForSecondOperand = false;
+    } else {
+        calculator.displayValue = calculator.displayValue === '0' ? String(digit) : calculator.displayValue + digit;
+    }
+    updateDisplay();
+}
+
+// Input decimal
+function inputDecimal() {
+    if (calculator.waitingForSecondOperand) {
+        calculator.displayValue = '0.';
+        calculator.waitingForSecondOperand = false;
+        updateDisplay();
+        return;
+    }
+    
+    if (!calculator.displayValue.includes('.')) {
+        calculator.displayValue += '.';
+        updateDisplay();
+    }
+}
+
+// Handle operator
+function handleOperator(nextOperator) {
+    const inputValue = parseFloat(calculator.displayValue);
+    
+    if (calculator.firstOperand === null && !isNaN(inputValue)) {
+        calculator.firstOperand = inputValue;
+    } else if (calculator.operator) {
+        const result = calculate(calculator.firstOperand, inputValue, calculator.operator);
+        calculator.displayValue = String(result);
+        calculator.firstOperand = result;
+    }
+    
+    calculator.waitingForSecondOperand = true;
+    calculator.operator = nextOperator;
+    calculator.history = `${calculator.firstOperand} ${getOperatorSymbol(nextOperator)}`;
+    updateDisplay();
+}
+
+// Get operator symbol for display
+function getOperatorSymbol(op) {
+    const symbols = {'+': '+', '-': '−', '*': '×', '/': '÷', '^': '^'};
+    return symbols[op] || op;
+}
+
+// Calculate
+function calculate(firstOperand, secondOperand, operator) {
+    switch (operator) {
+        case '+': return firstOperand + secondOperand;
+        case '-': return firstOperand - secondOperand;
+        case '*': return firstOperand * secondOperand;
+        case '/': return firstOperand / secondOperand;
+        case '^': return Math.pow(firstOperand, secondOperand);
+        default: return secondOperand;
+    }
+}
+
+// Convert degrees to radians
+function toRadians(degrees) {
+    return degrees * (Math.PI / 180);
+}
+
+// Scientific functions
+function handleScientific(action) {
+    const value = parseFloat(calculator.displayValue);
+    let result;
+    
+    switch (action) {
+        case 'sin':
+            result = calculator.angleMode === 'deg' ? Math.sin(toRadians(value)) : Math.sin(value);
+            calculator.history = `sin(${value})`;
+            break;
+        case 'cos':
+            result = calculator.angleMode === 'deg' ? Math.cos(toRadians(value)) : Math.cos(value);
+            calculator.history = `cos(${value})`;
+            break;
+        case 'tan':
+            result = calculator.angleMode === 'deg' ? Math.tan(toRadians(value)) : Math.tan(value);
+            calculator.history = `tan(${value})`;
+            break;
+        case 'sqrt':
+            result = Math.sqrt(value);
+            calculator.history = `√(${value})`;
+            break;
+        case 'ln':
+            result = Math.log(value);
+            calculator.history = `ln(${value})`;
+            break;
+        case 'log':
+            result = Math.log10(value);
+            calculator.history = `log(${value})`;
+            break;
+        case 'factorial':
+            result = factorial(value);
+            calculator.history = `${value}!`;
+            break;
+        case 'reciprocal':
+            result = 1 / value;
+            calculator.history = `1/${value}`;
+            break;
+        case 'percent':
+            result = value / 100;
+            calculator.history = `${value}%`;
+            break;
+        case 'pi':
+            result = Math.PI;
+            calculator.history = 'π';
+            break;
+        case 'e':
+            result = Math.E;
+            calculator.history = 'e';
+            break;
+        default:
+            return;
+    }
+    
+    calculator.displayValue = String(result);
+    calculator.waitingForSecondOperand = true;
+    updateDisplay();
+}
+
+// Factorial function
+function factorial(n) {
+    if (n < 0) return NaN;
+    if (n === 0 || n === 1) return 1;
+    let result = 1;
+    for (let i = 2; i <= n; i++) {
+        result *= i;
+    }
+    return result;
+}
+
+// Handle equals
+function handleEquals() {
+    const inputValue = parseFloat(calculator.displayValue);
+    
+    if (calculator.operator && !calculator.waitingForSecondOperand) {
+        const result = calculate(calculator.firstOperand, inputValue, calculator.operator);
+        calculator.history = `${calculator.firstOperand} ${getOperatorSymbol(calculator.operator)} ${inputValue} =`;
+        calculator.displayValue = String(result);
+        calculator.firstOperand = null;
+        calculator.operator = null;
+        calculator.waitingForSecondOperand = true;
+        updateDisplay();
+    }
+}
+
+// Clear calculator
+function clearCalculator() {
+    calculator.displayValue = '0';
+    calculator.firstOperand = null;
+    calculator.waitingForSecondOperand = false;
+    calculator.operator = null;
+    calculator.history = '';
+    updateDisplay();
+}
+
+// Backspace
+function backspace() {
+    if (calculator.displayValue.length > 1) {
+        calculator.displayValue = calculator.displayValue.slice(0, -1);
+    } else {
+        calculator.displayValue = '0';
+    }
+    updateDisplay();
+}
+
+// Toggle angle mode
+function toggleAngleMode(mode) {
+    calculator.angleMode = mode;
+    if (mode === 'deg') {
+        degBtn.classList.add('bg-primary', 'text-white');
+        degBtn.classList.remove('text-[#9dabb9]');
+        radBtn.classList.remove('bg-primary', 'text-white');
+        radBtn.classList.add('text-[#9dabb9]');
+    } else {
+        radBtn.classList.add('bg-primary', 'text-white');
+        radBtn.classList.remove('text-[#9dabb9]');
+        degBtn.classList.remove('bg-primary', 'text-white');
+        degBtn.classList.add('text-[#9dabb9]');
+    }
+}
+
+// Event listeners for buttons
+document.querySelectorAll('button[data-value]').forEach(button => {
+    button.addEventListener('click', () => {
+        const value = button.dataset.value;
+        if (value === '.') {
+            inputDecimal();
+        } else if (value === '(' || value === ')') {
+            // Parentheses support can be added later
+            return;
+        } else {
+            inputDigit(value);
+        }
+    });
+});
+
+document.querySelectorAll('button[data-operator]').forEach(button => {
+    button.addEventListener('click', () => {
+        handleOperator(button.dataset.operator);
+    });
+});
+
+document.querySelectorAll('button[data-action]').forEach(button => {
+    button.addEventListener('click', () => {
+        const action = button.dataset.action;
+        
+        switch (action) {
+            case 'clear':
+                clearCalculator();
+                break;
+            case 'backspace':
+                backspace();
+                break;
+            case 'equals':
+                handleEquals();
+                break;
+            case 'pow':
+                handleOperator('^');
+                break;
+            case 'deg':
+                toggleAngleMode(calculator.angleMode === 'deg' ? 'rad' : 'deg');
+                break;
+            default:
+                handleScientific(action);
+        }
+    });
+});
+
+// Angle mode buttons
+degBtn.addEventListener('click', () => toggleAngleMode('deg'));
+radBtn.addEventListener('click', () => toggleAngleMode('rad'));
+
+// Keyboard support
+document.addEventListener('keydown', (event) => {
+    const key = event.key;
+    
+    if (key >= '0' && key <= '9') {
+        inputDigit(key);
+    } else if (key === '.') {
+        inputDecimal();
+    } else if (key === '+' || key === '-' || key === '*' || key === '/') {
+        handleOperator(key);
+    } else if (key === 'Enter' || key === '=') {
+        event.preventDefault();
+        handleEquals();
+    } else if (key === 'Backspace') {
+        event.preventDefault();
+        backspace();
+    } else if (key === 'Escape') {
+        clearCalculator();
+    }
+});
+
+// Initialize display
+updateDisplay();
+</script>
 </body></html>
